@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iron Bridge Integrity Group, LLC</title>
+  <meta name="description" content="Integrity-led, flat-fee mentorship and advisory services. Structured communication, ethical decision support, and accountability systems. Ohio." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --panel:#101823;
+      --panel2:#0e1620;
+      --text:#e6edf3;
+      --muted:#a9b4c0;
+      --line:#223041;
+      --accent:#7dd3fc;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --radius:14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.45}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,20,.75);
+      border-bottom:1px solid rgba(34,48,65,.65);
+    }
+    .nav{max-width:1080px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 18px}
+    .brand{display:flex;gap:10px;align-items:center}
+    .mark{
+      width:34px;height:34px;border-radius:10px;
+      background: linear-gradient(135deg, rgba(125,211,252,.25), rgba(52,211,153,.18));
+      border:1px solid rgba(125,211,252,.22);
+      box-shadow: var(--shadow);
+      display:grid;place-items:center;
+      font-family:var(--mono); font-weight:700; letter-spacing:.5px;
+    }
+    .brand h1{font-size:14px;margin:0}
+    .brand .sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+    .links a{font-size:12px;color:var(--muted);padding:6px 10px;border-radius:10px;border:1px solid transparent}
+    .links a:hover{border-color:rgba(125,211,252,.22);color:var(--text);text-decoration:none;background:rgba(16,24,35,.6)}
+    .hero{padding:22px 0 14px}
+    .grid{display:grid;gap:14px}
+    @media(min-width:920px){
+      .grid.hero-grid{grid-template-columns: 1.35fr .65fr}
+      .grid.two{grid-template-columns:1fr 1fr}
+      .grid.three{grid-template-columns:1fr 1fr 1fr}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(16,24,35,.92), rgba(14,22,32,.92));
+      border:1px solid rgba(34,48,65,.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    .card h2{margin:0 0 8px;font-size:16px}
+    .card h3{margin:0 0 8px;font-size:14px}
+    .card p{margin:0 0 10px;color:var(--muted);font-size:13px}
+    .kpi{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .pill{
+      font-size:12px;color:var(--text);
+      padding:7px 10px;border-radius:999px;
+      border:1px solid rgba(34,48,65,.85);
+      background: rgba(11,15,20,.35);
+      display:inline-flex;gap:7px;align-items:center
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--accent);display:inline-block}
+    .dot.good{background:var(--good)}
+    .dot.warn{background:var(--warn)}
+    .dot.bad{background:var(--bad)}
+    .section{padding:16px 0 6px}
+    .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+    .section-title h2{margin:0;font-size:16px}
+    .section-title span{color:var(--muted);font-size:12px}
+    ul{margin:8px 0 0 18px;color:var(--muted);font-size:13px}
+    li{margin:6px 0}
+    .rule{
+      border-top:1px solid rgba(34,48,65,.8);
+      margin:16px 0;
+    }
+    .svc{
+      display:flex;flex-direction:column;gap:10px
+    }
+    .svc .meta{
+      display:flex;flex-wrap:wrap;gap:8px
+    }
+    .tag{
+      font-size:11px;
+      padding:6px 9px;border-radius:999px;
+      background: rgba(125,211,252,.12);
+      border:1px solid rgba(125,211,252,.22);
+      color: var(--text);
+    }
+    .tag.dim{background:rgba(169,180,192,.10);border-color:rgba(34,48,65,.8);color:var(--muted)}
+    .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    button, .btn{
+      appearance:none;border:none;cursor:pointer;
+      padding:10px 12px;border-radius:12px;
+      background: rgba(125,211,252,.18);
+      border:1px solid rgba(125,211,252,.28);
+      color: var(--text);
+      font-size:12px;font-weight:600;
+    }
+    button:hover,.btn:hover{background: rgba(125,211,252,.25)}
+    .btn.secondary{
+      background: rgba(169,180,192,.10);
+      border:1px solid rgba(34,48,65,.85);
+      color: var(--muted);
+    }
+    .btn.secondary:hover{background: rgba(169,180,192,.16);color: var(--text)}
+    .form{
+      display:grid; gap:10px;
+    }
+    label{font-size:12px;color:var(--muted)}
+    input, select, textarea{
+      width:100%;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid rgba(34,48,65,.9);
+      background: rgba(11,15,20,.45);
+      color: var(--text);
+      outline:none;
+      font-size:13px;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .split{display:grid;gap:10px}
+    @media(min-width:920px){ .split{grid-template-columns:1fr 1fr} }
+    .note{
+      font-size:12px;color:var(--muted);
+      border-left:3px solid rgba(125,211,252,.35);
+      padding:8px 10px;background: rgba(16,24,35,.55);border-radius:12px;
+    }
+    .footer{
+      margin-top:22px;
+      padding-top:14px;
+      border-top:1px solid rgba(34,48,65,.8);
+      color: var(--muted);
+      font-size:12px;
+      display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between
+    }
+    .mono{font-family:var(--mono)}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="mark">IB</div>
+      <div>
+        <h1>Iron Bridge Integrity Group, LLC</h1>
+        <div class="sub">Integrity-led mentorship & advisory • Flat-fee • Time-bound • Ohio</div>
+      </div>
+    </div>
+    <nav class="links" aria-label="Primary">
+      <a href="#who">Who we are</a>
+      <a href="#what">What we do</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#intake">Client intake</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="grid hero-grid">
+      <div class="card">
+        <h2>We build ethical, reliable systems that help people operate better — with clarity, consistency, and trust.</h2>
+        <p>
+          Iron Bridge Integrity Group provides structured mentorship and private advisory services designed for high-pressure
+          professional environments. We focus on communication systems, ethical decision support, documentation habits, and
+          accountability frameworks — without dependency, hidden fees, or vague scope.
+        </p>
+        <div class="kpi" aria-label="Operating standards">
+          <span class="pill"><span class="dot good"></span> Flat-fee, paid up front</span>
+          <span class="pill"><span class="dot good"></span> Time-bound engagements</span>
+          <span class="pill"><span class="dot good"></span> Documented guidance</span>
+          <span class="pill"><span class="dot warn"></span> Selective client acceptance</span>
+          <span class="pill"><span class="dot bad"></span> No therapy / no legal advice</span>
+        </div>
+        <div class="btnrow">
+          <a class="btn" href="#intake">Start intake</a>
+          <a class="btn secondary" href="#services">View services</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Our non-negotiables</h3>
+        <ul>
+          <li><b>Structure protects people.</b> Ambiguity creates risk.</li>
+          <li><b>Ethics are enforceable.</b> Not marketing.</li>
+          <li><b>Clarity prevents conflict.</b> We document decisions.</li>
+          <li><b>Independence is the goal.</b> No dependency models.</li>
+        </ul>
+        <div class="rule"></div>
+        <p class="note">
+          Founder identity is intentionally minimized to preserve institutional credibility, reduce emotional dependency,
+          and keep the focus on outcomes and standards.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="who" class="section">
+    <div class="section-title">
+      <h2>Who we are</h2>
+      <span>System-led. Human-centered. Integrity-enforced.</span>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Positioning</h3>
+        <p>
+          We are a system-led advisory firm built on operational discipline and ethical guardrails. Our work is designed to
+          reduce confusion, stress, and professional risk by creating practical frameworks that clients can execute.
+        </p>
+        <ul>
+          <li>Structured communication + accountability systems</li>
+          <li>Ethical decision support + documentation habits</li>
+          <li>Time-bound engagements with clear exit criteria</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What we are not</h3>
+        <p>
+          We protect clients and the firm through strict boundaries and clear scope.
+        </p>
+        <ul>
+          <li>No therapy, counseling, or crisis intervention</li>
+          <li>No legal or medical advice</li>
+          <li>No retainers, subscriptions, or hidden add-on fees</li>
+          <li>No “open-ended coaching” or dependency-based models</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" class="section">
+    <div class="section-title">
+      <h2>What we do</h2>
+      <span>Clarity • Communication • Accountability • Stability</span>
+    </div>
+    <div class="grid three">
+      <div class="card">
+        <h3>Structured mentorship</h3>
+        <p>Access-focused, time-bound mentorship for individuals who need guidance, stability, and accountable execution.</p>
+        <ul>
+          <li>Communication fundamentals</li>
+          <li>Decision clarity frameworks</li>
+          <li>Boundaries + expectation alignment</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Private advisory</h3>
+        <p>For professionals navigating conflict, leadership pressure, or high-stakes decisions that require discretion.</p>
+        <ul>
+          <li>Conflict-proof communication scripts</li>
+          <li>Accountability systems</li>
+          <li>Ethical risk mapping</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Documentation systems</h3>
+        <p>We help clients build traceable habits that protect them and reduce ambiguity.</p>
+        <ul>
+          <li>Verbal → written traceability</li>
+          <li>Clear action plans</li>
+          <li>Closeout summaries</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="section-title">
+      <h2>Services</h2>
+      <span>Flat-fee • Prepaid • Time-bound • Clear exit criteria</span>
+    </div>
+
+    <div class="grid two">
+      <div class="card svc" id="svc-mentorship">
+        <h3>Guided Stability Mentorship</h3>
+        <div class="meta">
+          <span class="tag">60–90 days</span>
+          <span class="tag">Access tier</span>
+          <span class="tag dim">Structured guidance</span>
+        </div>
+        <p>
+          Mentorship for individuals seeking direction, stability, and professional grounding. Designed to be fair and
+          accessible without reducing standards.
+        </p>
+        <ul>
+          <li>Structured sessions (biweekly cadence)</li>
+          <li>Communication tools + boundary frameworks</li>
+          <li>Decision clarity + accountability habits</li>
+          <li>End-of-engagement written roadmap</li>
+        </ul>
+        <div class="btnrow">
+          <button type="button" onclick="prefillService('Guided Stability Mentorship (60–90 days)')">Select in intake</button>
+        </div>
+      </div>
+
+      <div class="card svc" id="svc-clarity">
+        <h3>Clarity & Stability Advisory</h3>
+        <div class="meta">
+          <span class="tag">2–3 weeks</span>
+          <span class="tag">Focused advisory</span>
+          <span class="tag dim">Professional alignment</span>
+        </div>
+        <p>
+          Short-cycle advisory focused on stabilizing communication, expectations, and documentation in high-pressure roles.
+        </p>
+        <ul>
+          <li>Role clarity + expectation mapping</li>
+          <li>Communication structure (scripts + templates)</li>
+          <li>Documentation system for traceability</li>
+          <li>Written action plan and next-step roadmap</li>
+        </ul>
+        <div class="btnrow">
+          <button type="button" onclick="prefillService('Clarity & Stability Advisory (2–3 weeks)')">Select in intake</button>
+        </div>
+      </div>
+
+      <div class="card svc" id="svc-pressure">
+        <h3>Integrity Under Pressure Advisory</h3>
+        <div class="meta">
+          <span class="tag">4–6 weeks</span>
+          <span class="tag">Advanced advisory</span>
+          <span class="tag dim">Conflict + accountability</span>
+        </div>
+        <p>
+          Advisory for professionals navigating conflict, accountability tension, or leadership expectations requiring calm authority.
+        </p>
+        <ul>
+          <li>Conflict-proof communication framework</li>
+          <li>Accountability without escalation</li>
+          <li>Ethical decision mapping + risk controls</li>
+          <li>Closeout summary with reusable playbook</li>
+        </ul>
+        <div class="btnrow">
+          <button type="button" onclick="prefillService('Integrity Under Pressure Advisory (4–6 weeks)')">Select in intake</button>
+        </div>
+      </div>
+
+      <div class="card svc" id="svc-quiet">
+        <h3>Quiet Operator Advisory</h3>
+        <div class="meta">
+          <span class="tag">2–3 months</span>
+          <span class="tag">Confidential</span>
+          <span class="tag dim">High-stakes decisions</span>
+        </div>
+        <p>
+          Confidential advisory for sensitive environments and high-stakes decisions where discretion and documentation are critical.
+        </p>
+        <ul>
+          <li>High-risk decision support + scenario planning</li>
+          <li>Crisis communication and escalation planning</li>
+          <li>Leadership response playbooks</li>
+          <li>Final strategy closeout summary</li>
+        </ul>
+        <div class="btnrow">
+          <button type="button" onclick="prefillService('Quiet Operator Advisory (2–3 months)')">Select in intake</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Flat-fee policy</h3>
+      <p>
+        Every engagement is defined in writing and paid in full before start. There are no retainers, no subscriptions, and no hidden fees.
+        If scope changes, a new agreement is required — nothing changes mid-engagement.
+      </p>
+      <div class="kpi">
+        <span class="pill"><span class="dot good"></span> Up-front, flat-fee</span>
+        <span class="pill"><span class="dot good"></span> Scope locked in writing</span>
+        <span class="pill"><span class="dot warn"></span> Selective acceptance</span>
+        <span class="pill"><span class="dot bad"></span> No therapy / no legal advice</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="section-title">
+      <h2>How it works</h2>
+      <span>Simple process • Documented • Defensible</span>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Process</h3>
+        <ol style="margin:8px 0 0 18px;color:var(--muted);font-size:13px">
+          <li><b>Intake (required):</b> we confirm fit, scope, and alignment.</li>
+          <li><b>Define scope:</b> service tier + timeline + deliverables in writing.</li>
+          <li><b>Flat-fee payment:</b> paid up front before engagement begins.</li>
+          <li><b>Delivery + documentation:</b> session summaries + action steps.</li>
+          <li><b>Closeout:</b> final roadmap or playbook; engagement ends clean.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Client standards</h3>
+        <p>We work best with clients who want guidance and are willing to take ownership.</p>
+        <ul>
+          <li>Seeking guidance (not validation)</li>
+          <li>Open to direct, respectful feedback</li>
+          <li>Willing to document decisions and actions</li>
+          <li>Comfortable with time-bounded engagements</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="intake" class="section">
+    <div class="section-title">
+      <h2>Client intake</h2>
+      <span>Application-based • Alignment first • Confidential</span>
+    </div>
+
+    <div class="grid hero-grid">
+      <div class="card">
+        <h3>Intake application</h3>
+        <p>
+          Completing intake does not guarantee acceptance. This is a fit and risk-control gate. We may decline engagements
+          that do not align with our standards or scope.
+        </p>
+
+        <form class="form" id="intakeForm">
+          <div class="split">
+            <div>
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+          </div>
+
+          <div class="split">
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" />
+            </div>
+            <div>
+              <label for="role">Role / Industry</label>
+              <input id="role" name="role" placeholder="e.g., supervisor, small business owner, student" />
+            </div>
+          </div>
+
+          <div class="split">
+            <div>
+              <label for="service">Preferred service</label>
+              <select id="service" name="service" required>
+                <option value="" selected>Select a service…</option>
+                <option>Guided Stability Mentorship (60–90 days)</option>
+                <option>Clarity & Stability Advisory (2–3 weeks)</option>
+                <option>Integrity Under Pressure Advisory (4–6 weeks)</option>
+                <option>Quiet Operator Advisory (2–3 months)</option>
+              </select>
+            </div>
+            <div>
+              <label for="timeframe">Target start timeframe</label>
+              <select id="timeframe" name="timeframe">
+                <option value="" selected>Select…</option>
+                <option>Within 7 days</option>
+                <option>Within 2–3 weeks</option>
+                <option>Within 30 days</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="why">What are you looking to solve? (Short but specific)</label>
+            <textarea id="why" name="why" required placeholder="Describe the situation, what’s at risk, and what a better outcome looks like."></textarea>
+          </div>
+
+          <div class="card" style="padding:12px;background:rgba(11,15,20,.25)">
+            <h3 style="margin:0 0 8px;font-size:13px">Integrity alignment (required)</h3>
+            <div class="split">
+              <div>
+                <label><input type="checkbox" id="align1" required /> I am seeking guidance (not validation).</label><br/>
+                <label><input type="checkbox" id="align2" required /> I accept responsibility for my decisions.</label>
+              </div>
+              <div>
+                <label><input type="checkbox" id="align3" required /> I am open to direct, respectful feedback.</label><br/>
+                <label><input type="checkbox" id="align4" required /> I will work within clear boundaries and time limits.</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="btnrow">
+            <button type="submit">Generate intake email</button>
+            <button class="btn secondary" type="button" onclick="downloadIntakeJSON()">Download intake (JSON)</button>
+            <button class="btn secondary" type="button" onclick="clearForm()">Clear</button>
+          </div>
+
+          <p class="note">
+            This form generates an email draft you can send. If you want automated submission, connect this form to a backend
+            (Formspree, Netlify Forms, Google Forms, or your server). The governance and SOPs stay the same either way.
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Important disclosures</h3>
+        <ul>
+          <li>Services are advisory and mentorship only.</li>
+          <li>No legal, medical, mental health, or therapeutic services.</li>
+          <li>Engagements are flat-fee, prepaid, scope-defined.</li>
+          <li>Confidentiality is enforced; disclosure requires written consent.</li>
+        </ul>
+        <div class="rule"></div>
+        <h3>Next steps after intake</h3>
+        <ol style="margin:8px 0 0 18px;color:var(--muted);font-size:13px">
+          <li>We review fit and scope.</li>
+          <li>If accepted, you receive a written scope + agreement.</li>
+          <li>Payment is collected up front.</li>
+          <li>Sessions begin; documentation is delivered throughout.</li>
+          <li>Closeout summary is delivered; engagement ends clean.</li>
+        </ol>
+        <div class="btnrow">
+          <a class="btn secondary" href="#who">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <div><b>Iron Bridge Integrity Group, LLC</b></div>
+      <div class="mono">Flat-fee • Time-bound • Integrity-enforced</div>
+    </div>
+    <div>
+      <span>© <span id="year"></span> Iron Bridge Integrity Group, LLC</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+  const yearEl = document.getElementById('year');
+  yearEl.textContent = new Date().getFullYear();
+
+  function prefillService(serviceLabel){
+    const sel = document.getElementById('service');
+    sel.value = serviceLabel;
+    document.getElementById('intake').scrollIntoView({behavior:'smooth'});
+  }
+
+  function getFormData(){
+    const data = {
+      fullName: document.getElementById('fullName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      role: document.getElementById('role').value.trim(),
+      service: document.getElementById('service').value,
+      timeframe: document.getElementById('timeframe').value,
+      why: document.getElementById('why').value.trim(),
+      alignment: {
+        guidanceNotValidation: document.getElementById('align1').checked,
+        decisionOwnership: document.getElementById('align2').checked,
+        directFeedback: document.getElementById('align3').checked,
+        boundaries: document.getElementById('align4').checked
+      },
+      generatedAt: new Date().toISOString()
+    };
+    return data;
+  }
+
+  function download(filename, text){
+    const element = document.createElement('a');
+    element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(text));
+    element.setAttribute('download', filename);
+    element.style.display = 'none';
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+  }
+
+  function downloadIntakeJSON(){
+    const data = getFormData();
+    const safeName = (data.fullName || 'intake').replace(/[^a-z0-9]+/gi,'_').toLowerCase();
+    download(`iron_bridge_intake_${safeName}.json`, JSON.stringify(data, null, 2));
+  }
+
+  function clearForm(){
+    document.getElementById('intakeForm').reset();
+  }
+
+  document.getElementById('intakeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const data = getFormData();
+
+    if(!data.service){
+      alert('Please select a service.');
+      return;
+    }
+
+    const subject = `Iron Bridge Intake — ${data.fullName} — ${data.service}`;
+    const body =
+`Hello Iron Bridge Integrity Group,
+
+I am requesting consideration for services.
+
+Name: ${data.fullName}
+Email: ${data.email}
+Phone: ${data.phone || 'N/A'}
+Role/Industry: ${data.role || 'N/A'}
+
+Preferred Service: ${data.service}
+Target Start: ${data.timeframe || 'N/A'}
+
+Situation / Goal:
+${data.why}
+
+Integrity Alignment (confirmed):
+- Guidance (not validation): ${data.alignment.guidanceNotValidation ? 'Yes' : 'No'}
+- Decision ownership: ${data.alignment.decisionOwnership ? 'Yes' : 'No'}
+- Direct feedback: ${data.alignment.directFeedback ? 'Yes' : 'No'}
+- Boundaries & time limits: ${data.alignment.boundaries ? 'Yes' : 'No'}
+
+Thank you,
+${data.fullName}`;
+
+    // Create a mailto draft. User can replace the "to" address in the HTML or directly in mail client.
+    const to = "wllmroyal1025@outlook.com"; // change to your actual intake email
+    const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  });
+</script>
+</body>
+</html>
