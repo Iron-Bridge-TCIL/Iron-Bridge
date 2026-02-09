@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pricing | Iron Bridge Integrity</title>
+  <meta name="description" content="Simple, affordable pricing for real people and small businesses. No contracts. No pressure." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#121a24;
+      --text:#eef2f7;
+      --muted:#b9c4d2;
+      --line:#223042;
+      --accent:#e0b84a; /* gold-ish */
+      --link:#8fd3ff;
+      --max:980px;
+      --r:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:linear-gradient(180deg, var(--bg), #08101a);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--link); text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      padding:44px 16px 16px;
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{max-width:var(--max); margin:0 auto}
+    .kicker{color:var(--accent); font-weight:700; letter-spacing:.02em; text-transform:uppercase; font-size:.85rem}
+    h1{margin:.35rem 0 .25rem; font-size:2rem}
+    .sub{color:var(--muted); margin:0 0 18px}
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      display:inline-block; padding:12px 14px; border-radius:12px;
+      border:1px solid var(--line); background:transparent; color:var(--text);
+      font-weight:650;
+    }
+    .btn.primary{
+      background:var(--accent); color:#161616; border-color:transparent;
+    }
+    .btn.primary:hover{filter:brightness(1.05)}
+    main{padding:18px 16px 54px}
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns:repeat(12, 1fr);
+    }
+    .card{
+      background:rgba(18,26,36,.92);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      padding:18px;
+    }
+    .card h2{margin:0 0 6px; font-size:1.25rem}
+    .card p{margin:6px 0 0; color:var(--muted)}
+    .span6{grid-column:span 6}
+    .span12{grid-column:span 12}
+    @media (max-width:760px){
+      .span6{grid-column:span 12}
+      h1{font-size:1.65rem}
+    }
+    .priceBig{
+      font-size:2.1rem; font-weight:800; margin:6px 0 0;
+    }
+    .pill{
+      display:inline-block; padding:6px 10px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted); font-size:.9rem;
+      margin-top:8px;
+    }
+    ul{margin:10px 0 0 18px; color:var(--muted)}
+    li{margin:6px 0}
+    .hr{height:1px; background:var(--line); margin:16px 0}
+    .note{
+      background:rgba(224,184,74,.12);
+      border:1px solid rgba(224,184,74,.35);
+      color:var(--text);
+      border-radius:var(--r);
+      padding:14px 16px;
+    }
+    .small{font-size:.95rem; color:var(--muted)}
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      overflow:hidden;
+      border-radius:12px;
+      border:1px solid var(--line);
+    }
+    .table th,.table td{
+      text-align:left; padding:10px 12px; border-bottom:1px solid var(--line);
+      vertical-align:top;
+    }
+    .table th{color:var(--text); font-weight:750; background:rgba(255,255,255,.03)}
+    .table td{color:var(--muted)}
+    .table tr:last-child td{border-bottom:none}
+    footer{
+      border-top:1px solid var(--line);
+      padding:18px 16px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="kicker">Pricing</div>
+      <h1>Affordable help for real people.</h1>
+      <p class="sub">
+        No contracts. No pressure. Just practical support for work, career growth, and small business improvement.
+      </p>
+      <div class="ctaRow">
+        <a class="btn primary" href="/contact.html">Book a session</a>
+        <a class="btn" href="#packages">See packages</a>
+        <a class="btn" href="#faq">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section class="note" aria-label="Simple promise">
+        <strong>Our promise:</strong> clear pricing you can understand in 30 seconds.
+        If you’re not sure what you need, start with a <strong>$25 Quick Help Session</strong>.
+      </section>
+
+      <div class="grid" style="margin-top:14px;">
+        <!-- Hourly -->
+        <section class="card span6" aria-label="Hourly rate">
+          <h2>Hourly help</h2>
+          <div class="priceBig">$25 <span class="small">/ hour</span></div>
+          <div class="pill">Best for quick support & guidance</div>
+          <div class="hr"></div>
+          <p><strong>Use hourly time for:</strong></p>
+          <ul>
+            <li>Career questions, resumes, interviews</li>
+            <li>New supervisor coaching</li>
+            <li>Excel trackers & simple dashboards</li>
+            <li>Process improvement & “what should I fix first?”</li>
+            <li>Lean Six Sigma help (projects, homework, study)</li>
+          </ul>
+        </section>
+
+        <!-- Time packs -->
+        <section class="card span6" aria-label="Discount time packs">
+          <h2>Discount time packs</h2>
+          <p>Save more when you buy a bundle. Use hours any time for any service.</p>
+
+          <table class="table" aria-label="Time pack prices">
+            <thead>
+              <tr>
+                <th>Pack</th>
+                <th>Price</th>
+                <th>Works out to</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>5 hours</td>
+                <td><strong>$110</strong></td>
+                <td>$22/hour</td>
+              </tr>
+              <tr>
+                <td>10 hours</td>
+                <td><strong>$200</strong></td>
+                <td>$20/hour</td>
+              </tr>
+              <tr>
+                <td>20 hours</td>
+                <td><strong>$360</strong></td>
+                <td>$18/hour</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="hr"></div>
+          <p class="small">
+            Tip: If you want consistent support each month, check out the <a href="#retainer">Monthly Support</a> option.
+          </p>
+        </section>
+      </div>
+
+      <!-- Packages -->
+      <section id="packages" class="card" style="margin-top:14px;" aria-label="Packages">
+        <h2>Simple packages (most popular)</h2>
+        <p>These are set prices with clear outcomes.</p>
+
+        <table class="table" aria-label="Package list and prices">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Price</th>
+              <th>What you get</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Quick Help Session</strong></td>
+              <td><strong>$25</strong></td>
+              <td>1-hour focused call to solve one problem (work, resume, Excel, process advice).</td>
+            </tr>
+            <tr>
+              <td><strong>Small Business Mini Tune-Up</strong></td>
+              <td><strong>$120</strong></td>
+              <td>2-hour review + simple improvement plan + action checklist.</td>
+            </tr>
+            <tr>
+              <td><strong>KPI / Excel Starter</strong></td>
+              <td><strong>$90</strong></td>
+              <td>Basic tracker + simple dashboard + walkthrough so you can use it.</td>
+            </tr>
+            <tr>
+              <td><strong>SOP Help</strong></td>
+              <td><strong>$80</strong></td>
+              <td>Two clear, step-by-step SOPs using a clean template.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Career -->
+      <section class="grid" style="margin-top:14px;">
+        <section class="card span6" aria-label="Career support">
+          <h2>Career support</h2>
+          <p>Affordable help to land better jobs and feel more confident.</p>
+
+          <table class="table" aria-label="Career pricing">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Resume Fix (clean-up & improve)</td>
+                <td><strong>$40</strong></td>
+              </tr>
+              <tr>
+                <td>Full Resume Rebuild (from scratch)</td>
+                <td><strong>$60</strong></td>
+              </tr>
+              <tr>
+                <td>Interview Coaching (1 session)</td>
+                <td><strong>$25</strong></td>
+              </tr>
+              <tr>
+                <td>Interview Coaching (3 sessions)</td>
+                <td><strong>$60</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card span6" aria-label="Supervisor and LSS help">
+          <h2>Supervisor + Lean Six Sigma help</h2>
+          <p>Perfect for new leads, team leaders, and anyone leveling up.</p>
+
+          <table class="table" aria-label="Supervisor and Lean Six Sigma pricing">
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>New Supervisor Coaching (4 weeks)</td>
+                <td><strong>$120</strong></td>
+              </tr>
+              <tr>
+                <td>New Supervisor Coaching (8 weeks)</td>
+                <td><strong>$220</strong></td>
+              </tr>
+              <tr>
+                <td>Lean Six Sigma Study Help (per session)</td>
+                <td><strong>$20</strong></td>
+              </tr>
+              <tr>
+                <td>Lean Six Sigma Study Help (5 sessions)</td>
+                <td><strong>$90</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- AI -->
+      <section class="card" style="margin-top:14px;" aria-label="AI help">
+        <h2>AI help for work (simple & practical)</h2>
+        <p>Learn how to use tools like ChatGPT to save time at work and reduce stress.</p>
+
+        <table class="table" aria-label="AI pricing">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Price</th>
+              <th>What you get</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AI Basics for Work</strong></td>
+              <td><strong>$75</strong></td>
+              <td>Prompts + workflows for emails, reports, planning, and productivity.</td>
+            </tr>
+            <tr>
+              <td><strong>AI Job Toolkit</strong></td>
+              <td><strong>$50</strong></td>
+              <td>Resume + cover letter + interview prep using AI the right way.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Monthly -->
+      <section id="retainer" class="card" style="margin-top:14px;" aria-label="Monthly support">
+        <h2>Monthly Support (best value)</h2>
+        <div class="priceBig">$60 <span class="small">/ month</span></div>
+        <p>Includes <strong>3 hours</strong> of support every month. Extra time is <strong>$20/hour</strong>.</p>
+        <div class="hr"></div>
+        <p class="small">
+          Great if you want ongoing help with work goals, tracking, documentation, or steady coaching.
+        </p>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="card" style="margin-top:14px;" aria-label="FAQ">
+        <h2>FAQ</h2>
+
+        <p><strong>What should I start with?</strong><br />
+          Start with the <strong>Quick Help Session ($25)</strong>. We’ll figure out the best next step together.
+        </p>
+
+        <p><strong>Do you do in-person sessions?</strong><br />
+          Mostly virtual to keep costs low. In-person may be available depending on location and schedule.
+        </p>
+
+        <p><strong>Do I have to sign a contract?</strong><br />
+          No. You can book one session, a package, or a time pack—whatever fits your budget.
+        </p>
+
+        <p><strong>Can you help small businesses with limited money?</strong><br />
+          Yes. That’s the whole point of Iron Bridge—simple improvements that don’t require big spending.
+        </p>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="card" style="margin-top:14px;" aria-label="Bottom call to action">
+        <h2>Ready when you are.</h2>
+        <p>
+          If you’re working hard and trying to get ahead, Iron Bridge is here to help—without the high prices.
+        </p>
+        <div class="ctaRow">
+          <a class="btn primary" href="/contact.html">Book a $25 session</a>
+          <a class="btn" href="/services.html">See services</a>
+        </div>
+        <p class="small" style="margin-top:10px;">
+          Contact: <a href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a> • Phone: <a href="tel:+1YOURNUMBER">YOUR_NUMBER_HERE</a>
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="small">
+        © <span id="y"></span> Iron Bridge Integrity Group LLC • Built for real people •
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
